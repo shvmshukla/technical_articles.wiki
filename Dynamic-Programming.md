@@ -1,27 +1,18 @@
-Shriram Krishnamurthi, Professor of Computer Science, Brown University
-Answered Apr 26 · Upvoted by Jessica Su, CS PhD student at Stanford
+_Shriram Krishnamurthi, Professor of Computer Science, Brown University_
 
 _**In my opinion, dynamic programming is taught poorly. Dynamic programming is a more complicated version of memoization, and memoization is rarely ever taught. Basically, both are ways to avoid recomputation by remembering previous answers: i.e., a classic space-time trade-off (you use space to remember previous answers, and save time as a result).**_
 
 ***
 
 Ashish Kedia, CS undergrad. Programming for 8 years and counting.
-Answered Jan 27, 2016
 ***
-
-***
-
-
 I am relatively very weak at Dynamic Programming. Usually I am unable to break a problem into smaller sub-problems. However, once I notice the sub-problem pattern, I can implement it easily. I guess I didn't practice dynamic programming problems as much as I practiced other topics.
 
 Even when I was an active competitive programmer, I used to leave DP problems for my other team-mates. TopCoder has a lot more DP problems than any other platform and TopCoder DP problems are actually very good.
-
-
-Aashish Barnwal, Moderator at GeeksforGeeks
-Updated Sat
 ***
 
-
+Aashish Barnwal, Moderator at GeeksforGeeks
+***
 During recursion, there may exist a case where same sub-problems are solved multiple times.
 Consider the example of calculating nth fibonacci number.
 fibo(n) = fibo(n-1) + fibo(n-2)
@@ -40,7 +31,6 @@ _**DP is a technique which uses a table to store the results of sub-problem so t
 ***
 
 Bruce R. Miller, works at Google
-Answered Feb 18, 2013 · Upvoted by Gayle Laakmann McDowell, Ex-Googler, Author of Cracking the Coding Interview
 ***
 
 At work, at Google, I have never heard anyone refer to "dynamic programming".  Not in terms of interview questions.  Not in terms of actual work.  I have never heard the term "dynamic programming" uttered at Google.
@@ -50,9 +40,8 @@ That being said, I constantly hear conversations about using hash tables for cac
 
 ***
 **Is superiority in dynamic programming a necessity to do well in interviews with top software companies like Google, Facebook, etc.?**
-Bruce R. Miller
 Bruce R. Miller, works at Google
-Answered Jul 29, 2015 · Upvoted by Marc Bodnick and Filipe Gonçalves, Site Reliability Engineer at Google (2015-present)
+
 I'm doing well at Google, and I don't even know what Dynamic Programming is.
 
 I do a lot of caching and memoization, however.
