@@ -4,14 +4,14 @@ _**In my opinion, dynamic programming is taught poorly. Dynamic programming is a
 
 ***
 
-Ashish Kedia, CS undergrad. Programming for 8 years and counting.
+_Ashish Kedia, CS undergrad. Programming for 8 years and counting._
 ***
 I am relatively very weak at Dynamic Programming. Usually I am unable to break a problem into smaller sub-problems. However, once I notice the sub-problem pattern, I can implement it easily. I guess I didn't practice dynamic programming problems as much as I practiced other topics.
 
 Even when I was an active competitive programmer, I used to leave DP problems for my other team-mates. TopCoder has a lot more DP problems than any other platform and TopCoder DP problems are actually very good.
 ***
 
-Aashish Barnwal, Moderator at GeeksforGeeks
+_Aashish Barnwal, Moderator at GeeksforGeeks_
 ***
 During recursion, there may exist a case where same sub-problems are solved multiple times.
 Consider the example of calculating nth fibonacci number.
@@ -30,7 +30,7 @@ _**DP is a technique which uses a table to store the results of sub-problem so t
 
 ***
 
-Bruce R. Miller, works at Google
+_Bruce R. Miller, works at Google_
 ***
 
 At work, at Google, I have never heard anyone refer to "dynamic programming".  Not in terms of interview questions.  Not in terms of actual work.  I have never heard the term "dynamic programming" uttered at Google.
