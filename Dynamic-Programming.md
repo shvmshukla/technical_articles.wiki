@@ -1,0 +1,31 @@
+Shriram Krishnamurthi, Professor of Computer Science, Brown University
+Answered Apr 26 · Upvoted by Jessica Su, CS PhD student at Stanford
+
+_**In my opinion, dynamic programming is taught poorly. Dynamic programming is a more complicated version of memoization, and memoization is rarely ever taught. Basically, both are ways to avoid recomputation by remembering previous answers: i.e., a classic space-time trade-off (you use space to remember previous answers, and save time as a result).**_
+
+Ashish Kedia, CS undergrad. Programming for 8 years and counting.
+Answered Jan 27, 2016
+
+I am relatively very weak at Dynamic Programming. Usually I am unable to break a problem into smaller sub-problems. However, once I notice the sub-problem pattern, I can implement it easily. I guess I didn't practice dynamic programming problems as much as I practiced other topics.
+
+Even when I was an active competitive programmer, I used to leave DP problems for my other team-mates. TopCoder has a lot more DP problems than any other platform and TopCoder DP problems are actually very good.
+
+
+Aashish Barnwal, Moderator at GeeksforGeeks
+Updated Sat
+
+During recursion, there may exist a case where same sub-problems are solved multiple times.
+Consider the example of calculating nth fibonacci number.
+fibo(n) = fibo(n-1) + fibo(n-2)
+ffibo(n-1) = fibo(n-2) + fibo(n-3)
+fibo(n-2) = fibo(n-3) + ffibo(n-4)
+.................................
+................................
+................................
+fibo(2) = fibo(1) + fibo(0)
+
+In the first three steps, it can be clearly seen that fibo(n-3) is calculated twice. If one goes deeper into recursion, he/she may find repeating the same sub-problems again and again.
+
+_**Benefit of DP over Recursion:**_
+_**DP is a technique which uses a table to store the results of sub-problem so that if same sub-problem is encountered again in future, it could directly return the result instead of re-calculating it.**_
+
