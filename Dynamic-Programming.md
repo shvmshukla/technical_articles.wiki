@@ -5,6 +5,8 @@ _**In my opinion, dynamic programming is taught poorly. Dynamic programming is a
 
 Ashish Kedia, CS undergrad. Programming for 8 years and counting.
 Answered Jan 27, 2016
+***
+
 
 I am relatively very weak at Dynamic Programming. Usually I am unable to break a problem into smaller sub-problems. However, once I notice the sub-problem pattern, I can implement it easily. I guess I didn't practice dynamic programming problems as much as I practiced other topics.
 
@@ -13,6 +15,8 @@ Even when I was an active competitive programmer, I used to leave DP problems fo
 
 Aashish Barnwal, Moderator at GeeksforGeeks
 Updated Sat
+***
+
 
 During recursion, there may exist a case where same sub-problems are solved multiple times.
 Consider the example of calculating nth fibonacci number.
@@ -29,3 +33,10 @@ In the first three steps, it can be clearly seen that fibo(n-3) is calculated tw
 _**Benefit of DP over Recursion:**_
 _**DP is a technique which uses a table to store the results of sub-problem so that if same sub-problem is encountered again in future, it could directly return the result instead of re-calculating it.**_
 
+Bruce R. Miller, works at Google
+Answered Feb 18, 2013 · Upvoted by Gayle Laakmann McDowell, Ex-Googler, Author of Cracking the Coding Interview
+***
+
+At work, at Google, I have never heard anyone refer to "dynamic programming".  Not in terms of interview questions.  Not in terms of actual work.  I have never heard the term "dynamic programming" uttered at Google.
+
+That being said, I constantly hear conversations about using hash tables for caching values to avoid recomputing them.
