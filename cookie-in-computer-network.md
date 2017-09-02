@@ -14,9 +14,14 @@ Amazon.com is one site that uses this technique. When you order a book, you fill
 
 You may be wondering:
 
-Is there any more to cookies than that? No. They are simply text strings. On my machine there is a directory called c:\windows\cookies that contains all of the cookies. They are little text files -- you can open them up and see the strings that are being saved.
-Are cookies harmful? No. They are just short text strings, and they can often make browsing better by allowing a server to recall any customized information you have set.
-Are cookies common? Yes. There are over 500 separate cookies on my hard disk.
-Can cookies transmit computer viruses? No. They are just text strings.
-Can a company read my personal information from my hard disk with a cookie? No. Only the cookie that is sent in the first place is returned to the server. It is not modified or manipulated in any way.
+**Is there any more to cookies than that? **
+No. They are simply text strings. On my machine there is a directory called c:\windows\cookies that contains all of the cookies. They are little text files -- you can open them up and see the strings that are being saved.
+**Are cookies harmful?**
+ No. They are just short text strings, and they can often make browsing better by allowing a server to recall any customized information you have set.
+**Are cookies common?**
+ Yes. There are over 500 separate cookies on my hard disk.
+**Can cookies transmit computer viruses? **
+No. They are just text strings.
+**Can a company read my personal information from my hard disk with a cookie?** 
+No. Only the cookie that is sent in the first place is returned to the server. It is not modified or manipulated in any way.
 
