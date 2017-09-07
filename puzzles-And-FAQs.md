@@ -1,0 +1,3 @@
+Q.[OyRMS] If i want to print “1” a 100 times i can run a for loop once or run 10 threads printing 10 1s in each thread. Which approach is better in which case.
+
+I said in a single processor system, single process is better since thread switching will take time and concurrent execution of threads is only possible on a multi-processor system and also the resources that will be allocated to the 10 threads, separately for performing the same operation, which in a way is a waste. He was satisfied with my answer.
