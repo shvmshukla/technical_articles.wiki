@@ -1,4 +1,3 @@
-# Result of java.util.Arrays.binarySearch() when input contains duplicates:
 
 Arrays.binarySearch() Searches a range of the specified array of ints for the specified value using the binary search algorithm. **The range must be sorted (as by the sort(int[], int, int) method) prior to making this call. If it is not sorted, the results are undefined. If the range contains multiple elements with the specified value, there is no guarantee which one will be found.**
 
