@@ -3,7 +3,7 @@
 Bucket sort is a linear-time sort.
 
 Why do we use insertion sort in it? We know that insertion sort takes O(n2) time. Why can we not use any linear sort inside it? As we see, when in each bucket we use insertion sort O(n2). How is bucket sort's total complexity O(n)? Why do we not use a O(nlogn) sort such as merge sort or quick sort?
-##############################################################################################################
+###############################################################################################
 
 **Solution:-**
 _**insertion sort takes O(n2) time.**_
