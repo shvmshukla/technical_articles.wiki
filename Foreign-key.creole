@@ -15,10 +15,11 @@
 
 
 
-mysql> create table one(lid int, name varchar(5));
+{{{mysql> create table one(lid int, name varchar(5));}}}
+
 Query OK, 0 rows affected (0.10 sec)
 
-mysql> desc one;
+{{{mysql> desc one;}}}
 +-------+------------+------+-----+---------+-------+
 | Field | Type       | Null | Key | Default | Extra |
 +-------+------------+------+-----+---------+-------+
@@ -28,10 +29,11 @@ mysql> desc one;
 2 rows in set (0.00 sec)
 
 ----
-mysql> create table two( rid int, pname varchar(5));
+{{{mysql> create table two( rid int, pname varchar(5));}}}
+
 Query OK, 0 rows affected (0.10 sec)
 
-mysql> desc two;
+{{{mysql> desc two;}}}
 +-------+------------+------+-----+---------+-------+
 | Field | Type       | Null | Key | Default | Extra |
 +-------+------------+------+-----+---------+-------+
@@ -41,21 +43,24 @@ mysql> desc two;
 2 rows in set (0.00 sec)
 
 ----
-mysql> alter table one add primary key(lid);
+{{{mysql> alter table one add primary key(lid);}}}
+
 Query OK, 0 rows affected (0.28 sec)
 Records: 0  Duplicates: 0  Warnings: 0
 
 
 ----
 
-mysql> alter table two add foreign key(rid) references one(lid);
+{{{mysql> alter table two add foreign key(rid) references one(lid);}}}
+
 Query OK, 0 rows affected (0.23 sec)
 Records: 0  Duplicates: 0  Warnings: 0
 
 
 ----
 
-mysql> desc one;
+{{{mysql> desc one;}}}
+
 +-------+------------+------+-----+---------+-------+
 | Field | Type       | Null | Key | Default | Extra |
 +-------+------------+------+-----+---------+-------+
@@ -66,7 +71,8 @@ mysql> desc one;
 
 
 ----
-mysql> desc two;
+{{{mysql> desc two;}}}
+
 +-------+------------+------+-----+---------+-------+
 | Field | Type       | Null | Key | Default | Extra |
 +-------+------------+------+-----+---------+-------+
@@ -77,19 +83,19 @@ mysql> desc two;
 
 
 ----
-mysql> insert into one values('1','shivam');
-Query OK, 1 row affected, 1 warning (0.09 sec)
+{{{mysql> insert into one values('1','shivam');}}}
+{{{Query OK, 1 row affected, 1 warning (0.09 sec)}}}
 
-mysql> insert into one values('2','sachin');
-Query OK, 1 row affected, 1 warning (0.06 sec)
+{{{mysql> insert into one values('2','sachin');}}}
+{{{Query OK, 1 row affected, 1 warning (0.06 sec)}}}
 
-mysql> insert into one values('3','ajit');
-Query OK, 1 row affected (0.05 sec)
+{{{mysql> insert into one values('3','ajit');}}}
+{{{Query OK, 1 row affected (0.05 sec)}}}
 
-mysql> insert into one values('8','avi');
-Query OK, 1 row affected (0.07 sec)
+{{{mysql> insert into one values('8','avi');}}}
+{{{Query OK, 1 row affected (0.07 sec)}}}
 
-mysql> select * from one;
+{{{mysql> select * from one;}}}
 +-----+-------+
 | lid | name  |
 +-----+-------+
@@ -103,22 +109,22 @@ mysql> select * from one;
 
 ----
 
-mysql> insert into two values('7','harddisk');
-ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`test`.`two`, CONSTRAINT `two_ibfk_1` FOREIGN KEY (`rid`) REFERENCES `one` (`lid`))
-mysql> insert into two values('8','harddisk');
-Query OK, 1 row affected, 1 warning (0.06 sec)
+{{{mysql> insert into two values('7','harddisk');}}}
+{{{ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`test`.`two`, CONSTRAINT `two_ibfk_1` FOREIGN KEY (`rid`) REFERENCES `one` (`lid`))}}}
+{{{mysql> insert into two values('8','harddisk');}}}
+{{{Query OK, 1 row affected, 1 warning (0.06 sec)}}}
 
-mysql> insert into two values('2','soap');
-Query OK, 1 row affected (0.06 sec)
+{{{mysql> insert into two values('2','soap');}}}
+{{{Query OK, 1 row affected (0.06 sec)}}}
 
-mysql> insert into two values('5','laptop');
-ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`test`.`two`, CONSTRAINT `two_ibfk_1` FOREIGN KEY (`rid`) REFERENCES `one` (`lid`))
-mysql> insert into two values('1','laptop');
-Query OK, 1 row affected, 1 warning (0.05 sec)
+{{{mysql> insert into two values('5','laptop');}}}
+{{{ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`test`.`two`, CONSTRAINT `two_ibfk_1` FOREIGN KEY (`rid`) REFERENCES `one` (`lid`))}}}
+{{{mysql> insert into two values('1','laptop');}}}
+{{{Query OK, 1 row affected, 1 warning (0.05 sec)}}}
 
 
 ----
-mysql> select * from two;
+{{{mysql> select * from two;}}}
 +------+-------+
 | rid  | pname |
 +------+-------+
@@ -131,8 +137,6 @@ mysql> select * from two;
 
 ----
 
-
-***
 
 
 //**Question:** Does foreign key always reference to a unique key in another table? i.e. Is it not possible that foreign key(single column) in a child table references to a parent key which has some duplicate values?//
