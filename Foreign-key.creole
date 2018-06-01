@@ -1,0 +1,147 @@
+//A FOREIGN KEY is a key used to link two tables together.//
+
+//A FOREIGN KEY is a field (or collection of fields) in one table that refers to the PRIMARY KEY in another table.//
+
+//The table containing the foreign key is called the child table, and the table containing the candidate key is called the referenced or parent table.//
+
+//**Importance of foreign keys:**//
+//* The FOREIGN KEY constraint is used to prevent actions that would destroy links between tables.//
+
+//* The FOREIGN KEY constraint also prevents invalid data from being inserted into the foreign key column, because it has to be one of the values contained in the table it points to.//
+
+
+
+----
+
+
+
+mysql> create table one(lid int, name varchar(5));
+Query OK, 0 rows affected (0.10 sec)
+
+mysql> desc one;
++-------+------------+------+-----+---------+-------+
+| Field | Type       | Null | Key | Default | Extra |
++-------+------------+------+-----+---------+-------+
+| lid   | int(11)    | NO   | PRI | 0       |       |
+| name  | varchar(5) | YES  |     | NULL    |       |
++-------+------------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+----
+mysql> create table two( rid int, pname varchar(5));
+Query OK, 0 rows affected (0.10 sec)
+
+mysql> desc two;
++-------+------------+------+-----+---------+-------+
+| Field | Type       | Null | Key | Default | Extra |
++-------+------------+------+-----+---------+-------+
+| rid   | int(11)    | YES  | MUL | NULL    |       |
+| pname | varchar(5) | YES  |     | NULL    |       |
++-------+------------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+----
+mysql> alter table one add primary key(lid);
+Query OK, 0 rows affected (0.28 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+
+----
+
+mysql> alter table two add foreign key(rid) references one(lid);
+Query OK, 0 rows affected (0.23 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+
+----
+
+mysql> desc one;
++-------+------------+------+-----+---------+-------+
+| Field | Type       | Null | Key | Default | Extra |
++-------+------------+------+-----+---------+-------+
+| lid   | int(11)    | NO   | PRI | 0       |       |
+| name  | varchar(5) | YES  |     | NULL    |       |
++-------+------------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+
+----
+mysql> desc two;
++-------+------------+------+-----+---------+-------+
+| Field | Type       | Null | Key | Default | Extra |
++-------+------------+------+-----+---------+-------+
+| rid   | int(11)    | YES  | MUL | NULL    |       |
+| pname | varchar(5) | YES  |     | NULL    |       |
++-------+------------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+
+----
+mysql> insert into one values('1','shivam');
+Query OK, 1 row affected, 1 warning (0.09 sec)
+
+mysql> insert into one values('2','sachin');
+Query OK, 1 row affected, 1 warning (0.06 sec)
+
+mysql> insert into one values('3','ajit');
+Query OK, 1 row affected (0.05 sec)
+
+mysql> insert into one values('8','avi');
+Query OK, 1 row affected (0.07 sec)
+
+mysql> select * from one;
++-----+-------+
+| lid | name  |
++-----+-------+
+|   1 | shiva |
+|   2 | sachi |
+|   3 | ajit  |
+|   8 | avi   |
++-----+-------+
+4 rows in set (0.00 sec)
+
+
+----
+
+mysql> insert into two values('7','harddisk');
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`test`.`two`, CONSTRAINT `two_ibfk_1` FOREIGN KEY (`rid`) REFERENCES `one` (`lid`))
+mysql> insert into two values('8','harddisk');
+Query OK, 1 row affected, 1 warning (0.06 sec)
+
+mysql> insert into two values('2','soap');
+Query OK, 1 row affected (0.06 sec)
+
+mysql> insert into two values('5','laptop');
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`test`.`two`, CONSTRAINT `two_ibfk_1` FOREIGN KEY (`rid`) REFERENCES `one` (`lid`))
+mysql> insert into two values('1','laptop');
+Query OK, 1 row affected, 1 warning (0.05 sec)
+
+
+----
+mysql> select * from two;
++------+-------+
+| rid  | pname |
++------+-------+
+|    8 | hardd |
+|    2 | soap  |
+|    1 | lapto |
++------+-------+
+3 rows in set (0.00 sec)
+
+
+----
+
+
+***
+
+
+//**Question:** Does foreign key always reference to a unique key in another table? i.e. Is it not possible that foreign key(single column) in a child table references to a parent key which has some duplicate values?//
+
+//**Doubt cleared:**//
+//* By the SQL standard, a foreign key must reference either the primary key or a unique key of the parent table. If the primary key has multiple columns, the foreign key must have the same number and order of columns. Therefore the foreign key references a unique row in the parent table; there can be no duplicates.//
+
+//* When you define a foreign key constraint on a table, it means there is only one corresponding key on the foreign table. If multiples existed on the foreign table which one would be meant?//
+
+//Wikipedia has this definition on the Foreign key entry://
+//`A foreign key is a field in a relational table that matches a candidate key of another table`//
+//Candidate keys are unique within a table.//
