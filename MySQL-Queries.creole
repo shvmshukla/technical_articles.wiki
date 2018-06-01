@@ -1,0 +1,230 @@
+mysql> create table student(rno int check (rno>0)) ;
+Query OK, 0 rows affected (0.11 sec)
+
+
+----
+
+
+mysql> select * from student;
+Empty set (0.00 sec)
+
+
+----
+
+
+mysql> insert into student values(1);
+Query OK, 1 row affected (0.10 sec)
+
+
+----
+
+
+mysql> insert into student values(1);
+Query OK, 1 row affected (0.07 sec)
+
+
+----
+
+
+mysql> alter table student add primary key(rno);
+ERROR 1062 (23000): Duplicate entry '1' for key 'PRIMARY'
+
+
+----
+
+
+mysql> select * from student;
++------+
+| rno  |
++------+
+|    1 |
+|    1 |
++------+
+2 rows in set (0.01 sec)
+
+
+----
+
+
+mysql> alter table student modify rno varchar(2) not null;
+Query OK, 2 rows affected (0.32 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+
+----
+
+
+mysql> select * from student;
++-----+
+| rno |
++-----+
+| 1   |
+| 1   |
++-----+
+2 rows in set (0.01 sec)
+
+
+----
+
+
+mysql> delete from student where 1=1;
+Query OK, 2 rows affected (0.05 sec)
+
+
+----
+
+
+mysql> select * from student;
+Empty set (0.00 sec)
+
+
+----
+
+
+mysql> alter table student add column name varchar(20);
+Query OK, 0 rows affected (0.30 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+
+----
+
+
+mysql> alter table student add primary key(rno,name);
+Query OK, 0 rows affected (0.22 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+
+----
+
+
+mysql> select * from student;
+Empty set (0.00 sec)
+
+
+----
+
+
+mysql> desc student ;
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| rno   | varchar(2)  | NO   | PRI | NULL    |       |
+| name  | varchar(20) | NO   | PRI |         |       |
++-------+-------------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+
+----
+
+
+mysql> insert into student values(1,shivam);
+ERROR 1054 (42S22): Unknown column 'shivam' in 'field list'
+
+mysql> insert into student values(1,'shivam');
+Query OK, 1 row affected (0.05 sec)
+
+
+----
+
+
+mysql> select * from student;
++-----+--------+
+| rno | name   |
++-----+--------+
+| 1   | shivam |
++-----+--------+
+1 row in set (0.00 sec)
+
+
+----
+
+
+mysql> insert into student values(1,'shivam');
+ERROR 1062 (23000): Duplicate entry '1-shivam' for key 'PRIMARY'
+mysql> insert into student values(1,'rahul');
+Query OK, 1 row affected (0.06 sec)
+
+
+----
+
+
+mysql> select * from student;
++-----+--------+
+| rno | name   |
++-----+--------+
+| 1   | rahul  |
+| 1   | shivam |
++-----+--------+
+2 rows in set (0.00 sec)
+
+
+----
+
+mysql> alter table student add column city varchar(20);
+Query OK, 3 rows affected (0.36 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> desc student;
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| rno   | varchar(2)  | NO   | PRI | NULL    |       |
+| name  | varchar(20) | NO   | PRI |         |       |
+| city  | varchar(20) | YES  |     | NULL    |       |
++-------+-------------+------+-----+---------+-------+
+3 rows in set (0.01 sec)
+
+
+
+----
+
+
+mysql> alter table student add column dob date;
+Query OK, 3 rows affected (0.28 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+mysql> desc student;
++-------+-------------+------+-----+-----------+-------+
+| Field | Type        | Null | Key | Default   | Extra |
++-------+-------------+------+-----+-----------+-------+
+| rno   | varchar(2)  | NO   | PRI | NULL      |       |
+| name  | varchar(20) | NO   | PRI |           |       |
+| city  | varchar(20) | YES  |     | bangalore |       |
+| dob   | date        | YES  |     | NULL      |       |
++-------+-------------+------+-----+-----------+-------+
+4 rows in set (0.01 sec)
+
+
+
+----
+
+
+mysql> alter table student add column country varchar(30) default 'india';
+Query OK, 3 rows affected (0.31 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> desc student;
++---------+-------------+------+-----+-----------+-------+
+| Field   | Type        | Null | Key | Default   | Extra |
++---------+-------------+------+-----+-----------+-------+
+| rno     | varchar(2)  | NO   | PRI | NULL      |       |
+| name    | varchar(20) | NO   | PRI |           |       |
+| city    | varchar(20) | YES  |     | bangalore |       |
+| dob     | date        | YES  |     | NULL      |       |
+| country | varchar(30) | YES  |     | india     |       |
++---------+-------------+------+-----+-----------+-------+
+5 rows in set (0.01 sec)
+
+
+mysql> alter table student alter city set default 'bangalore';
+Query OK, 0 rows affected (0.06 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc student;
++-------+-------------+------+-----+-----------+-------+
+| Field | Type        | Null | Key | Default   | Extra |
++-------+-------------+------+-----+-----------+-------+
+| rno   | varchar(2)  | NO   | PRI | NULL      |       |
+| name  | varchar(20) | NO   | PRI |           |       |
+| city  | varchar(20) | YES  |     | bangalore |       |
++-------+-------------+------+-----+-----------+-------+
+3 rows in set (0.00 sec)
