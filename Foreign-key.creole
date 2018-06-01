@@ -149,3 +149,48 @@ Records: 0  Duplicates: 0  Warnings: 0
 //Wikipedia has this definition on the Foreign key entry://
 //`A foreign key is a field in a relational table that matches a candidate key of another table`//
 //Candidate keys are unique within a table.//
+
+**ON DELETE CASCADE**
+//If you like the Parent and Child terms and you feel they are easy to be remembered, you may like the translation of ON DELETE CASCADE to Leave No Orphans!//
+
+//Which means that when a Parent row is deleted (killed), no orphan row should stay alive in the Child table. All children of the parent row are killed (deleted), too. If any of these children has grandchildren (in another table through another foreign key) and there is ON DELETE CASCADE defined, these should be killed, too (and all descendants, as long as there is a cascade effect defined.)//
+
+//The FOREIGN KEY constraint itself could also be described as Allow No Orphans! (in the first place). No Child should ever be allowed (written) in the child table if it hasn't a Parent (a row in the parent table).//
+
+//For consistency, the ON DELETE RESTRICT can be translated to the (less aggresive) You Can't Kill Parents! Only childless rows can be killed (deleted.)//
+
+//**Syntax of on delete cascade:**//
+[[https://stackoverflow.com/questions/2914936/mysql-foreign-key-constraints-cascade-delete?utm_medium=organic&utm_source=google_rich_qa&utm_campaign=google_rich_qa|on delete/update cascade syntax]]
+
+
+----
+
+
+//**V.IMP:-**// 
+Question : How to add 'ON DELETE CASCADE' in ALTER TABLE statement?
+
+Doubt Cleared:
+
+You can not add ON DELETE CASCADE to an already existing constraint. You will have to drop and re-create the constraint.
+
+First drop your foreign key and try the following command.
+Method:
+{{{ALTER TABLE child_table_name }}}
+{{{  ADD CONSTRAINT fk_name }}}
+{{{  FOREIGN KEY (child_column_name) }}}
+{{{  REFERENCES parent_table_name(parent_column_name) }}}
+{{{  ON DELETE CASCADE;}}}
+
+ OR
+
+Method :+1: 
+{{{ALTER TABLE TABLEName}}}
+{{{drop CONSTRAINT FK_CONSTRAINTNAME;}}}
+
+{{{ALTER TABLE TABLENAME}}}
+{{{ADD CONSTRAINT FK_CONSTRAINTNAME}}}
+{{{    FOREIGN KEY (FId)}}}
+{{{    REFERENCES OTHERTABLE}}}
+{{{        (Id)}}}
+{{{    ON DELETE CASCADE ON UPDATE NO ACTION;}}}
+
