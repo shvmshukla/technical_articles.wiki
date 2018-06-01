@@ -112,6 +112,8 @@ Records: 0  Duplicates: 0  Warnings: 0
 {{{mysql> insert into two values('7','harddisk');}}}
 {{{ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`test`.`two`, CONSTRAINT `two_ibfk_1` FOREIGN KEY (`rid`) REFERENCES `one` (`lid`))}}}
 
+//above error occurred because you are violating referential integrity constraint by adding rid value=7 which does not exists in lid of table 'one'.
+
 {{{mysql> insert into two values('8','harddisk');}}}
 {{{Query OK, 1 row affected, 1 warning (0.06 sec)}}}
 
