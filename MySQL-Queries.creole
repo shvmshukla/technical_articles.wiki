@@ -117,7 +117,7 @@ mysql> desc student ;
 ----
 
 
-mysql> insert into student values(1,shivam);
+{{{mysql> insert into student values(1,shivam);}}}
 ERROR 1054 (42S22): Unknown column 'shivam' in 'field list'
 
 mysql> insert into student values(1,'shivam');
@@ -228,3 +228,40 @@ mysql> desc student;
 | city  | varchar(20) | YES  |     | bangalore |       |
 +-------+-------------+------+-----+-----------+-------+
 3 rows in set (0.00 sec)
+
+
+
+----
+
+mysql> alter table student add column pk int;
+Query OK, 3 rows affected (0.32 sec)
+mysql> desc student;
++---------+-------------+------+-----+-----------+-------+
+| Field   | Type        | Null | Key | Default   | Extra |
++---------+-------------+------+-----+-----------+-------+
+| rno     | varchar(2)  | NO   |     | NULL      |       |
+| name    | varchar(20) | NO   |     |           |       |
+| city    | varchar(20) | YES  |     | bangalore |       |
+| dob     | date        | YES  |     | NULL      |       |
+| country | varchar(30) | YES  |     | india     |       |
+| pk      | int(11)     | YES  |     | NULL      |       |
++---------+-------------+------+-----+-----------+-------+
+6 rows in set (0.00 sec)
+
+
+----
+mysql> alter table student drop column pk;
+Query OK, 3 rows affected (0.32 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+mysql> desc student;
++---------+-------------+------+-----+-----------+-------+
+| Field   | Type        | Null | Key | Default   | Extra |
++---------+-------------+------+-----+-----------+-------+
+| rno     | varchar(2)  | NO   |     | NULL      |       |
+| name    | varchar(20) | NO   |     |           |       |
+| city    | varchar(20) | YES  |     | bangalore |       |
+| dob     | date        | YES  |     | NULL      |       |
+| country | varchar(30) | YES  |     | india     |       |
++---------+-------------+------+-----+-----------+-------+
+5 rows in set (0.00 sec)
+
