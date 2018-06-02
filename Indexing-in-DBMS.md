@@ -40,4 +40,5 @@ _**Note: primary indexing is an example of sparse indexing.**_
 
 Index records comprise search-key values and data pointers. Multilevel index is stored on the disk along with the actual database files. As the size of the database grows, so does the size of the indices. There is an immense need to keep the index records in the main memory so as to speed up the search operations. If single-level index is used, then a large size index cannot be kept in memory which leads to multiple disk accesses.
 for more details on B and B+ tree indexing refer this link [indexing](https://www.tutorialspoint.com/dbms/dbms_indexing.htm)
-![mutilevel indexing b& b+ tree] (https://github.com/shvmshukla/technical_articles/blob/master/multilevel%20indexing%20B%20and%20B%2Btree.jpeg)
+
+![Multilevel indexing](https://github.com/shvmshukla/technical_articles/blob/master/multilevel%20indexing%20B%20and%20B%2Btree.jpeg)
