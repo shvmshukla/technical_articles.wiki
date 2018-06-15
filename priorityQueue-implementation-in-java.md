@@ -1,7 +1,8 @@
 # PriorityQueue:-
 
 See Where PriorityQueue fits in colletion framework-
- 
+ ![Collection Framework Hierarchy](https://github.com/shvmshukla/technical_articles/blob/master/Collection-framework-hierarchy.png)
+_**As it is clear from the hierarchy, PriorityQueue is a class which implements Queue interface.**_
 
 The elements of the priority queue are ordered according to their natural ordering, or by a Comparator provided at queue construction time, depending on which constructor is used.
 
@@ -27,6 +28,6 @@ In order to implement a max-heap, you can create your own Comparator:
 
 So, you can create a min-heap and max-heap in the following way:
 
-PriorityQueue minHeap=new PriorityQueue();    //min heap
+**_PriorityQueue minHeap=new PriorityQueue();    //min heap_**
 
-PriorityQueue maxHeap=new PriorityQueue(size, new MyComparator()); //max heap
+**_PriorityQueue maxHeap=new PriorityQueue(size, new MyComparator()); //max heap_**
