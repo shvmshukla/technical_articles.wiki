@@ -154,40 +154,32 @@
 +----------------+------------+
 3 rows in set (0.00 sec)
 
-{{{mysql> select d.dname,count(dno) from employee e inner join department d on e.dno=d.dnumber group by e.dno having count(dnumber);}}}
+{{{mysql> select d.dname,d.dnumber from department as d INNER JOIN employee as e on e.dno=d.dnumber group by d.dnumber having count(e.dno)>=3;}}}
 
-+--------------+------------+
-| dname        | count(dno) |
-+--------------+------------+
-| Headquarters |          1 |
-+--------------+------------+
-1 row in set (0.00 sec)
++----------------+---------+
+| dname          | dnumber |
++----------------+---------+
+| Administration |       4 |
+| Research       |       5 |
++----------------+---------+
+2 rows in set (0.00 sec)
+
 
 
 ----
 **Query:  Display the fname and salary of employees whose salary is more than the average salary of all the employees**
 
-{{{mysql> select d.dname,avg(e.salary) from employee e inner join department d on e.dno=d.dnumber group by d.dnumber order by avg(e.salary) desc limit 1;}}}
+{{{mysql> select fname from employee where salary>(select avg(salary) from employee);}}}
 
-+--------------+---------------+
-| dname        | avg(e.salary) |
-+--------------+---------------+
-| Headquarters |  55000.000000 |
-+--------------+---------------+
-1 row in set (0.00 sec)
-
-OR
-
-{{{mysql> select d.dname,avg(e.salary) from employee e inner join department d on e.dno=d.dnumber group by d.dnumber having avg(e.salary)>=all (select avg(e.salary) from employee e inner join department d on e.dno=d.dnumber group by d.dnumber);}}}
-
-+--------------+---------------+
-| dname        | avg(e.salary) |
-+--------------+---------------+
-| Headquarters |  55000.000000 |
-+--------------+---------------+
-1 row in set (0.00 sec)
-
-
++----------+
+| fname    |
++----------+
+| Franklin |
+| Ramesh   |
+| James    |
+| Jennifer |
++----------+
+4 rows in set (0.02 sec)
 
 ----
 {{{mysql> select * from works_on;}}}
