@@ -1,0 +1,5 @@
+[Introduction to block chain](https://jfin-swufe.springeropen.com/articles/10.1186/s40854-016-0046-5#CR10)
+
+[Are blockchain secure ?](https://jfin-swufe.springeropen.com/articles/10.1186/s40854-016-0046-5)
+
+[5 identity problems blockchain does not solve](https://medium.com/@blake_hall/5-identity-problems-blockchain-doesnt-solve-ed4badb94398)
