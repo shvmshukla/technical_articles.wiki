@@ -1,0 +1,1 @@
+[best practices of ML](http://martin.zinkevich.org/rules_of_ml/rules_of_ml.pdf)
