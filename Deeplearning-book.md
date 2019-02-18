@@ -1,0 +1,1 @@
+[deep learning ebook [click here to read]...also you can order it in amazon](http://www.deeplearningbook.org)
