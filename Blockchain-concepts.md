@@ -6,5 +6,4 @@
 
 [how blockchain is set to transform supply chain management](https://www.logisticsbureau.com/how-blockchain-can-transform-the-supply-chain/)
 
-Top 55 Blockchain Interview Questions You Must Prepare In 2019
-https://www.edureka.co/blog/interview-questions/blockchain-interview-questions/
+[Top 55 Blockchain Interview Questions You Must Prepare In 2019](https://www.edureka.co/blog/interview-questions/blockchain-interview-questions/)
